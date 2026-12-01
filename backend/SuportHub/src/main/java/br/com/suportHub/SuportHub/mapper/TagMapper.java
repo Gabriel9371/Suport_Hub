@@ -4,7 +4,7 @@ package br.com.suportHub.SuportHub.mapper;
 import br.com.suportHub.SuportHub.dto.response.TagResponse;
 import br.com.suportHub.SuportHub.model.Tag;
 import org.springframework.stereotype.Component;
-
+import java.util.List;
 @Component
 public class TagMapper {
 
@@ -20,5 +20,11 @@ public class TagMapper {
                 tag.getId(),
                 tag.getName()
         );
+    }
+
+    public List<TagResponse> toResponseList(List<Tag> tags) {
+    return tags.stream()
+            .map(this::toResponse)
+            .toList();
     }
 }
