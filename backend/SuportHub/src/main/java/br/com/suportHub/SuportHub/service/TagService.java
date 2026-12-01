@@ -31,8 +31,7 @@ public class TagService {
             );
         }
 
-        Tag tag = tagMapper.toEntity(request);
-        tag.setName(normalizedName);
+        Tag tag = tagMapper.toEntity(normalizedName);
 
         Tag savedTag = tagRepository.save(tag);
 
